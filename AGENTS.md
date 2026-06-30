@@ -4,15 +4,15 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# Website Reverse-Engineer Template
+# Mohamed Aarab — Real Estate Automation Site
 
-## What This Is
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just run `/clone-website <url1> [<url2> ...]`.
+A static, prerendered Next.js marketing site for Mohamed Aarab's n8n / WhatsApp & Telegram bot / CRM automation business. All copy lives in `src/lib/content.ts` and is auto-escaped by React. No API routes, server actions, forms, auth, or database.
 
 ## Tech Stack
 - **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
 - **UI:** shadcn/ui (Radix primitives, Tailwind CSS v4, `cn()` utility)
-- **Icons:** Lucide React (default — will be replaced/supplemented by extracted SVGs)
+- **Icons:** Lucide React + custom SVGs in `src/components/icons.tsx`
+- **Fonts:** Inter + Sentient, self-hosted via `next/font`
 - **Styling:** Tailwind CSS v4 with oklch design tokens
 - **Deployment:** Vercel
 
@@ -30,36 +30,25 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - 2-space indentation
 - Responsive: mobile-first
 
-## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
-- **Beauty-first** — every pixel matters
+## Security
+- Security response headers (CSP, HSTS, frame-ancestors, nosniff, etc.) are set in `next.config.ts` via `headers()`. The CSP is scoped to same-origin assets only — if you add a third-party script, style, image, font, or API, update the CSP to match.
+- No `dangerouslySetInnerHTML` / `eval`. Keep it that way.
 
 ## Project Structure
 ```
 src/
-  app/              # Next.js routes
+  app/              # Next.js routes + global styles
+    fonts/          # Self-hosted font files (next/font/local)
   components/       # React components
     ui/             # shadcn/ui primitives
-    icons.tsx       # Extracted SVG icons as React components
+    icons.tsx       # SVG icons as React components
   lib/
+    content.ts      # All site copy/content
     utils.ts        # cn() utility (shadcn)
   types/            # TypeScript interfaces
   hooks/            # Custom React hooks
 public/
-  images/           # Downloaded images from target site
-  videos/           # Downloaded videos from target site
-  seo/              # Favicons, OG images, webmanifest
-docs/
-  research/         # Inspection output (design tokens, components, layout)
-  design-references/ # Screenshots and visual references
-scripts/            # Asset download scripts
+  images/           # Site images
+  videos/           # Hero video
+  seo/              # Favicons, OG images
 ```
-
-## MOST IMPORTANT NOTES
-- When launching Claude Code agent teams, ALWAYS have each teammate work in their own worktree branch and merge everyone's work at the end, resolving any merge conflicts smartly since you are basically serving the orchestrator role and have full context to our goals, work given, work achieved, and desired outcomes.
-- After editing `AGENTS.md`, run `bash scripts/sync-agent-rules.sh` to regenerate platform-specific instruction files.
-- After editing `.claude/skills/clone-website/SKILL.md`, run `node scripts/sync-skills.mjs` to regenerate the skill for all platforms.
-
-@docs/research/INSPECTION_GUIDE.md
